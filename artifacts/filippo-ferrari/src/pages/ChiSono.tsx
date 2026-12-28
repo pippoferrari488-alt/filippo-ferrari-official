@@ -79,6 +79,16 @@ export default function ChiSono() {
             ))}
           </div>
 
+          <img
+            src="/site-assets/profile-portrait.jpeg"
+            alt="Filippo Ferrari"
+            width={1400}
+            height={1311}
+            className="block w-full max-w-[800px] h-auto mx-auto mb-16 rounded-xl border border-white/5"
+            loading="lazy"
+            decoding="async"
+          />
+
           <div className={`opacity-0 ${introRef.visible ? "animate-fadeInUp delay-200" : ""}`}>
             <div className="divider-red mb-5" />
             <div className="text-xs uppercase tracking-[0.22em] text-red-400 font-semibold mb-3">Profilo</div>
