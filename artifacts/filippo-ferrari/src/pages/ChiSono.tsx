@@ -80,10 +80,10 @@ export default function ChiSono() {
           </div>
 
           <img
-            src="/site-assets/profile-portrait.jpeg?v=95091fb"
+            src="/site-assets/profile-portrait.jpeg?v=ce2fb8b"
             alt="Filippo Ferrari"
-            width={1444}
-            height={1114}
+            width={1424}
+            height={1190}
             className="block w-full max-w-[800px] h-auto mx-auto mb-16 rounded-xl border border-white/5"
             loading="lazy"
             decoding="async"
