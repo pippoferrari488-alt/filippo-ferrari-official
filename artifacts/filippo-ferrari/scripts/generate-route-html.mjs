@@ -4,6 +4,7 @@ import path from "node:path";
 const dist=path.resolve("dist/public");
 const base=fs.readFileSync(path.join(dist,"index.html"),"utf8");
 const B="https://filippo-ferrari-official.vercel.app";
+const galleryImage="https://filippo-ferrari-official.vercel.app/gallery/audi-r8-gt3/09_IMG_0927.jpg";
 
 const pages={
  "chi-sono":[
@@ -48,6 +49,21 @@ for(const [route,[title,desc]] of Object.entries(pages)){
     /<title>[\s\S]*?<\/title>/i,
     `<title>${esc(title)}</title>`
   );
+
+  // Keep the official portrait as the preferred preview for the home and profile pages only.
+  const pageImagePattern=/<script\b[^>]*\bid="page-image-structured-data"[^>]*>([\s\S]*?)<\/script>/i;
+  if(route==="chi-sono"){
+    html=html.replace(pageImagePattern,(_match,json)=>{
+      const schema=JSON.parse(json);
+      schema["@id"]=url+"#webpage";
+      schema.url=url;
+      return '<script type="application/ld+json" id="page-image-structured-data">'+JSON.stringify(schema)+'</script>';
+    });
+  }else{
+    html=html.replace(pageImagePattern,"");
+    html=meta(html,"property","og:image",galleryImage);
+    html=meta(html,"name","twitter:image",galleryImage);
+  }
 
   html=meta(html,"name","description",desc);
   html=meta(html,"property","og:title",title);

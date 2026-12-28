@@ -3,6 +3,8 @@ import { useLocation } from "wouter";
 import { useLanguage } from "@/i18n/Language";
 
 const BASE_URL = "https://filippo-ferrari-official.vercel.app";
+const PORTRAIT_URL = "https://filippo-ferrari-official.vercel.app/site-assets/profile-portrait.jpeg?v=ce2fb8b";
+const GALLERY_IMAGE = "https://filippo-ferrari-official.vercel.app/gallery/audi-r8-gt3/09_IMG_0927.jpg";
 
 const pagesIt: Record<string, { title: string; description: string }> = {
   "/": {
@@ -100,6 +102,38 @@ export default function SeoManager() {
     meta('meta[property="og:url"]', canonical);
     meta('meta[name="twitter:title"]', page.title);
     meta('meta[name="twitter:description"]', page.description);
+
+    const usePortrait = path === "/" || path === "/chi-sono";
+    const image = usePortrait ? PORTRAIT_URL : GALLERY_IMAGE;
+    meta('meta[property="og:image"]', image);
+    meta('meta[name="twitter:image"]', image);
+
+    // Keep structured image data consistent after client-side navigation.
+    let schema = document.querySelector<HTMLScriptElement>("#page-image-structured-data");
+    if (usePortrait) {
+      if (!schema) {
+        schema = document.createElement("script");
+        schema.id = "page-image-structured-data";
+        schema.type = "application/ld+json";
+        document.head.appendChild(schema);
+      }
+      schema.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": canonical + "#webpage",
+        url: canonical,
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: PORTRAIT_URL,
+          contentUrl: PORTRAIT_URL,
+          width: 1424,
+          height: 1190,
+        },
+        mainEntity: { "@id": BASE_URL + "/#person" },
+      });
+    } else {
+      schema?.remove();
+    }
 
     const link =
       document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
