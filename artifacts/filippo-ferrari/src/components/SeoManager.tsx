@@ -6,9 +6,9 @@ const BASE_URL = "https://filippo-ferrari-official.vercel.app";
 
 const pagesIt: Record<string, { title: string; description: string }> = {
   "/": {
-    title: "Filippo Ferrari | Italian Racing Driver",
+    title: "Filippo Ferrari – Pilota automobilistico | Sito ufficiale",
     description:
-      "Sito ufficiale di Filippo Ferrari, racing driver italiano. Profilo, percorso nel motorsport, media, partnership e contatti.",
+      "Sito ufficiale di Filippo Ferrari, pilota automobilistico italiano. Scopri il suo percorso nel motorsport, la carriera sportiva, la galleria e le opportunità di partnership.",
   },
   "/chi-sono": {
     title: "Filippo Ferrari | Profilo e percorso",
@@ -39,7 +39,7 @@ const pagesIt: Record<string, { title: string; description: string }> = {
 
 const pagesEn: Record<string, { title: string; description: string }> = {
   "/": {
-    title: "Filippo Ferrari | Italian Racing Driver",
+    title: "Filippo Ferrari – Racing Driver | Official Website",
     description:
       "Official website of Italian racing driver Filippo Ferrari. Profile, motorsport journey, media, partnerships and contact information.",
   },
@@ -91,7 +91,7 @@ export default function SeoManager() {
         ? `${BASE_URL}/`
         : `${BASE_URL}${path}`;
 
-    document.title = "Filippo Ferrari";
+    document.title = page.title;
     document.documentElement.lang = language;
 
     meta('meta[name="description"]', page.description);

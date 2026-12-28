@@ -42,11 +42,11 @@ const meta=(html,attr,key,val)=>
 
 for(const [route,[title,desc]] of Object.entries(pages)){
   const url=`${B}/${route}`;
-  let html=base;
+  let html=base.replace(/<script\b[^>]*\bid="website-structured-data"[^>]*>[\s\S]*?<\/script>\s*/i, "");
 
   html=html.replace(
     /<title>[\s\S]*?<\/title>/i,
-    "<title>Filippo Ferrari</title>"
+    `<title>${esc(title)}</title>`
   );
 
   html=meta(html,"name","description",desc);
